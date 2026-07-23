@@ -1,0 +1,171 @@
+/* ============================================================
+   論点アーカイブ  共有スタイル
+   「内側からの保守論」(index.html) の配色トークンを継承
+   ============================================================ */
+:root{
+  --ink:#1b2330; --sub:#54607a; --muted:#8390a6;
+  --accent:#c0392b; --gold:#b6862c; --line:#e4e2dc;
+  --paper:#faf8f4; --panel:#ffffff; --panel2:#f4f1ea;
+
+  /* 大分類ごとのアクセント */
+  --c-kokunai:#b03a2e;   /* 国内政治 深紅 */
+  --c-gaiko:#1f6f78;     /* 主要外交 青緑 */
+  --c-anzen:#34495e;     /* 安全保障 紺鉄 */
+  --c-hoshu:#b6862c;     /* 保守思想 金  */
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:'Yu Gothic','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;
+  line-height:1.9; font-size:17px; letter-spacing:.01em;
+}
+a{color:inherit}
+.wrap{max-width:940px; margin:0 auto; padding:0 22px}
+.wrap-narrow{max-width:760px; margin:0 auto; padding:0 22px}
+
+/* ---------- サイト共通ヘッダ ---------- */
+.site-head{border-bottom:1px solid var(--line); background:var(--panel)}
+.site-head .wrap{display:flex; align-items:baseline; justify-content:space-between;
+  gap:16px; padding-top:20px; padding-bottom:18px; flex-wrap:wrap}
+.brand{display:flex; flex-direction:column; gap:4px; text-decoration:none}
+.brand .kicker{color:var(--accent); font-weight:700; font-size:12px; letter-spacing:.26em}
+.brand .name{font-family:'Yu Mincho','Hiragino Mincho ProN','Noto Serif JP',serif;
+  font-size:26px; font-weight:800; letter-spacing:.04em; color:var(--ink)}
+.nav{display:flex; gap:18px; font-size:13.5px; flex-wrap:wrap}
+.nav a{color:var(--sub); text-decoration:none; font-weight:600}
+.nav a:hover{color:var(--accent)}
+
+/* ---------- ヒーロー（トップ） ---------- */
+.hero{padding:52px 0 30px}
+.hero .lead-kicker{color:var(--accent); font-weight:700; font-size:13px; letter-spacing:.24em; margin:0 0 14px}
+.hero h1{font-family:'Yu Mincho','Hiragino Mincho ProN','Noto Serif JP',serif;
+  font-size:40px; line-height:1.35; font-weight:800; margin:0 0 18px; letter-spacing:.03em}
+.hero p{max-width:640px; color:var(--sub); font-size:16px; margin:0}
+
+/* ---------- 大分類カード ---------- */
+.cats{display:grid; grid-template-columns:repeat(2,1fr); gap:18px; padding:14px 0 40px}
+.cat-card{display:block; text-decoration:none; background:var(--panel);
+  border:1px solid var(--line); border-radius:12px; padding:24px 24px 22px;
+  border-top:4px solid var(--catc,var(--accent)); transition:transform .12s ease, box-shadow .12s ease}
+.cat-card:hover{transform:translateY(-2px); box-shadow:0 8px 24px rgba(27,35,48,.08)}
+.cat-card .cat-name{font-family:'Yu Mincho','Hiragino Mincho ProN','Noto Serif JP',serif;
+  font-size:22px; font-weight:800; color:var(--ink); margin:0 0 8px; letter-spacing:.03em}
+.cat-card .cat-desc{color:var(--sub); font-size:14px; line-height:1.8; margin:0 0 16px}
+.cat-card .cat-count{color:var(--muted); font-size:12.5px; letter-spacing:.06em}
+.cat-card .cat-count b{color:var(--catc,var(--accent)); font-size:15px}
+
+/* ---------- セクション見出し ---------- */
+.sec-head{display:flex; align-items:baseline; gap:12px; margin:34px 0 4px;
+  padding-bottom:10px; border-bottom:2px solid var(--ink)}
+.sec-head h2{font-family:'Yu Mincho','Hiragino Mincho ProN','Noto Serif JP',serif;
+  font-size:20px; font-weight:800; margin:0; letter-spacing:.05em}
+.sec-head .sub{color:var(--muted); font-size:12.5px; letter-spacing:.06em}
+
+/* ---------- エントリ一覧 ---------- */
+.entry-list{list-style:none; margin:0; padding:0}
+.entry-list li{border-bottom:1px solid var(--line)}
+.entry-item{display:block; text-decoration:none; padding:20px 4px; transition:background .12s}
+.entry-item:hover{background:var(--panel2)}
+.entry-item .row1{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:7px}
+.badge{font-size:11px; font-weight:700; letter-spacing:.06em; padding:3px 9px; border-radius:999px;
+  color:#fff; background:var(--catc,var(--accent)); white-space:nowrap}
+.status{font-size:11px; font-weight:700; letter-spacing:.08em; padding:3px 9px; border-radius:6px;
+  border:1px solid var(--line); color:var(--sub); background:var(--panel)}
+
+/* 作成主体ラベル（origin）: 外部作成の資料を一目で識別 */
+.origin{font-size:11px; font-weight:800; letter-spacing:.06em; padding:3px 9px 3px 8px;
+  border-radius:6px; white-space:nowrap; color:#fff; background:var(--o,#54607a);
+  display:inline-flex; align-items:center; gap:5px}
+.origin::before{content:""; width:6px; height:6px; border-radius:999px; background:rgba(255,255,255,.85)}
+.origin[data-origin="自作"]{--o:#3a4152}
+.origin[data-origin="外部"]{--o:#5b6b8c}
+.origin[data-origin="GPT"]{--o:#1a7f5a}
+.origin[data-origin="Grok"]{--o:#222831}
+.origin[data-origin="寄稿"]{--o:#7d5ba6}
+.attach{font-size:11px; font-weight:700; letter-spacing:.04em; color:var(--gold);
+  border:1px solid var(--line); background:var(--panel); border-radius:6px; padding:3px 8px; white-space:nowrap}
+
+/* origin 凡例（トップ） */
+.legend{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:6px 0 26px; font-size:12px; color:var(--muted)}
+.legend .origin{cursor:default}
+
+.date{color:var(--muted); font-size:12.5px; letter-spacing:.04em; margin-left:auto}
+.entry-item .title{font-size:19px; font-weight:800; color:var(--ink); line-height:1.5; margin:0 0 6px}
+.entry-item:hover .title{color:var(--accent)}
+.entry-item .summary{color:var(--sub); font-size:14px; line-height:1.75; margin:0 0 8px}
+.tags{display:flex; gap:7px; flex-wrap:wrap}
+.tag{font-size:11.5px; color:var(--muted); background:var(--panel2);
+  border:1px solid var(--line); border-radius:5px; padding:2px 8px}
+
+.empty{padding:40px 4px; color:var(--muted); font-size:14.5px; line-height:1.9}
+.empty b{color:var(--sub)}
+
+/* ---------- カテゴリページ見出し ---------- */
+.cat-hero{padding:44px 0 8px; border-bottom:2px solid var(--catc,var(--accent)); margin-bottom:8px}
+.cat-hero .back{color:var(--muted); font-size:12.5px; text-decoration:none; letter-spacing:.06em}
+.cat-hero .back:hover{color:var(--accent)}
+.cat-hero h1{font-family:'Yu Mincho','Hiragino Mincho ProN','Noto Serif JP',serif;
+  font-size:32px; font-weight:800; margin:14px 0 8px; letter-spacing:.04em}
+.cat-hero p{color:var(--sub); font-size:15px; margin:0 0 18px; max-width:640px}
+
+/* ---------- 個別エントリ本文 ---------- */
+article.entry{padding:26px 0 10px}
+.entry-meta{padding:34px 0 0}
+.entry-meta .row1{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px}
+.entry-meta h1{font-size:30px; line-height:1.5; font-weight:900; margin:6px 0 12px; letter-spacing:.01em}
+.entry-meta .byline{color:var(--muted); font-size:13.5px; letter-spacing:.04em}
+.entry-meta .byline b{color:var(--sub); font-weight:700}
+.entry-meta{border-bottom:1px solid var(--line); padding-bottom:18px}
+article.entry h2{font-family:'Yu Mincho','Hiragino Mincho ProN','Noto Serif JP',serif;
+  font-size:22px; font-weight:800; margin:38px 0 14px; padding-left:12px;
+  border-left:5px solid var(--catc,var(--accent)); letter-spacing:.03em}
+article.entry h3{font-size:17.5px; font-weight:800; margin:26px 0 10px; color:var(--ink)}
+article.entry p{margin:0 0 20px}
+article.entry ul,article.entry ol{margin:0 0 22px; padding-left:1.4em}
+article.entry li{margin:0 0 9px}
+article.entry .lead{font-size:18.5px; font-weight:600; color:#232c3b}
+.src{color:var(--muted); font-size:12.5px}
+.pull{margin:30px 0; padding:6px 0 6px 20px; border-left:4px solid var(--accent);
+  font-size:20px; font-weight:800; line-height:1.7; color:#111722}
+.sources{margin:40px 0 10px; padding:22px 24px; background:var(--panel);
+  border:1px solid var(--line); border-radius:10px; font-size:13.5px; color:var(--sub); line-height:1.85}
+.sources h2{margin:0 0 12px; font-size:13px; letter-spacing:.12em; color:var(--ink);
+  border:0; padding:0; font-family:inherit}
+.sources ul{margin:0; padding-left:1.1em}
+.sources li{margin:0 0 6px}
+.callout{background:var(--panel2); border:1px solid var(--line); border-radius:10px;
+  padding:18px 20px; margin:24px 0; font-size:14.5px; color:var(--sub); line-height:1.85}
+.callout b{color:var(--ink)}
+
+/* ---------- フッタ ---------- */
+footer.site{margin-top:30px; border-top:1px solid var(--line); background:var(--panel)}
+footer.site .wrap{padding:26px 22px 40px; color:var(--muted); font-size:12.5px; line-height:1.9}
+footer.site a{color:var(--sub)}
+
+@media(max-width:640px){
+  body{font-size:16px}
+  .hero{padding:38px 0 22px}
+  .hero h1{font-size:29px}
+  .cats{grid-template-columns:1fr; gap:14px}
+  .entry-meta h1{font-size:24px}
+  .cat-hero h1{font-size:26px}
+  .date{margin-left:0}
+}
+
+/* ---------- 添付資料（外部ファイル）ブロック ---------- */
+.materials{margin:30px 0 10px; padding:22px 24px; background:var(--panel);
+  border:1px solid var(--line); border-radius:10px}
+.materials h2{margin:0 0 6px; font-size:14px; letter-spacing:.1em; color:var(--ink);
+  border:0; padding:0; font-family:inherit}
+.materials .prov{color:var(--muted); font-size:12.5px; margin:0 0 14px; line-height:1.8}
+.mat-list{list-style:none; margin:0; padding:0}
+.mat-list li{display:flex; align-items:flex-start; gap:12px; padding:12px 0; border-top:1px solid var(--line)}
+.mat-list li:first-child{border-top:0}
+.mat-file{flex:0 0 auto; font-size:11px; font-weight:800; letter-spacing:.06em; color:#fff;
+  background:var(--gold); border-radius:5px; padding:4px 8px; text-decoration:none; margin-top:2px}
+.mat-file:hover{background:#9c7222}
+.mat-body{flex:1 1 auto}
+.mat-body .mat-name{font-weight:700; color:var(--ink); font-size:14.5px}
+.mat-body .mat-note{color:var(--sub); font-size:13px; line-height:1.75; margin:3px 0 0}
+.mat-embed{width:100%; height:70vh; border:1px solid var(--line); border-radius:8px; margin:16px 0 0; background:#fff}

@@ -1,0 +1,105 @@
+<!doctype html>
+<!--
+  ▼ エントリ雛形。使い方
+  1. このファイルを該当分類フォルダ（例 anzen-hosho/）へ複製し、
+     日付-スラッグ.html にリネーム（例 20260723-takaichi-yosan.html）。
+  2. 相対パス（../assets/…, ../index.html）はそのままでよい。
+  3. {{ }} の箇所を埋める。CATC は分類の色を選ぶ:
+       国内政治=var(--c-kokunai) / 主要外交=var(--c-gaiko)
+       安全保障=var(--c-anzen)   / 保守思想=var(--c-hoshu)
+  4. 数字・固有名詞・引用には必ず [出典：…] を <span class="src"> で併記。
+     根拠が無いものは「資料に記載なし／要追加取材」と明記（創作禁止）。
+  5. 外部作成の資料を添付する場合: 実ファイルを ../files/ に置き、
+     下の「添付資料」節にリンク＋出所メモを書く。origin も外部/GPT/Grok/寄稿 に。
+     ※ファイルの payload そのものを見せたいだけなら TEMPLATE-material.html を使う。
+  6. 最後に ../entries.json の "entries" 配列へ1レコード追記すると一覧に載る。
+     origin は 自作/外部/GPT/Grok/寄稿、attachments に添付を列挙。
+-->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>{{タイトル}}｜論点アーカイブ</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html">
+      <span class="kicker">SATOSHI ISHII — WORKING ARCHIVE</span>
+      <span class="name">論点アーカイブ</span>
+    </a>
+    <nav class="nav">
+      <a href="../kokunai-seiji/index.html">国内政治</a>
+      <a href="../gaiko/index.html">主要外交</a>
+      <a href="../anzen-hosho/index.html">安全保障</a>
+      <a href="../hoshu-shiso/index.html">保守思想</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap-narrow" style="--catc:{{CATC}}">
+  <header class="entry-meta">
+    <div class="row1">
+      <span class="badge">{{分類名}}</span>
+      <span class="origin" data-origin="{{自作/外部/GPT/Grok/寄稿}}">{{自作/外部/GPT/Grok/寄稿}}</span>
+      <span class="status">{{状態：資料 / 分析 / 論点整理}}</span>
+      <span class="date">{{YYYY-MM-DD}}</span>
+    </div>
+    <h1>{{タイトル}}</h1>
+    <div class="byline"><b>石井 聡</b>　／　{{一言サマリー}}</div>
+  </header>
+
+  <article class="entry">
+    <p class="lead">{{リード：この論点整理で何を掴もうとしているか}}</p>
+
+    <div class="callout">
+      <b>この書庫内での位置づけ：</b>{{未確定の点／次に取るべき取材／コラム化の可否など}}
+    </div>
+
+    <h2>{{見出し1}}</h2>
+    <p>{{本文}} <span class="src">[出典：…]</span></p>
+
+    <h2>{{見出し2}}</h2>
+    <p>{{本文}}</p>
+
+    <p class="pull">{{核心を一文で}}</p>
+
+    <h2>論点整理</h2>
+    <ul>
+      <li>{{論点}} <span class="src">[出典：…]</span></li>
+    </ul>
+
+    <!-- 外部作成の資料を添付する場合のみ残す。無ければこの節ごと削除 -->
+    <section class="materials">
+      <h2>添付資料</h2>
+      <p class="prov">出所：{{誰が・いつ・何を／入手元URL等}}　｜　取扱い：{{一次資料 / 参考 / 未検証 など}}</p>
+      <ul class="mat-list">
+        <li>
+          <a class="mat-file" href="../files/{{ファイル名.pdf}}" download>DL</a>
+          <div class="mat-body">
+            <div class="mat-name">{{資料名}}</div>
+            <p class="mat-note">{{中身の1〜2行メモ。未検証点があれば明記}}</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="sources">
+      <h2>出典・ファクトメモ</h2>
+      <ul>
+        <li>{{出典1}}</li>
+        <li>{{出典2}}</li>
+      </ul>
+    </section>
+  </article>
+</div>
+
+<footer class="site">
+  <div class="wrap">© 2026 石井 聡　／　論点アーカイブ（非公開前提の作業書庫）　｜　本稿は作業メモであり公表稿ではない。</div>
+</footer>
+
+</body>
+</html>

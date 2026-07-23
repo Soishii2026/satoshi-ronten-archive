@@ -1,0 +1,7 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*~
+
+# 注意: PDF / docx / xlsx は本書庫の payload（files/）なので除外しない

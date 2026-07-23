@@ -1,0 +1,82 @@
+<!doctype html>
+<!--
+  ▼ 外部資料ラッパー雛形。payload（PDF等）そのものを見せたいとき用。
+  1. 該当分類フォルダへ複製し 日付-スラッグ.html にリネーム。
+  2. 実ファイルは ../files/ に置く（PDF / md / png / docx など）。
+  3. {{ }} を埋める。プロヴナンス（出所）を必ず明記。origin は外部/GPT/Grok/寄稿。
+  4. PDF は下の <embed> でプレビュー。PDF以外はプレビュー節を消し DL リンクだけ残す。
+  5. ../entries.json に origin と attachments 付きで1レコード追記。
+  ※創作禁止・出典明記は自作エントリと同じ。外部資料の未検証点は「取扱い」に明記。
+-->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>{{資料名}}｜論点アーカイブ</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html">
+      <span class="kicker">SATOSHI ISHII — WORKING ARCHIVE</span>
+      <span class="name">論点アーカイブ</span>
+    </a>
+    <nav class="nav">
+      <a href="../kokunai-seiji/index.html">国内政治</a>
+      <a href="../gaiko/index.html">主要外交</a>
+      <a href="../anzen-hosho/index.html">安全保障</a>
+      <a href="../hoshu-shiso/index.html">保守思想</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap-narrow" style="--catc:{{CATC}}">
+  <header class="entry-meta">
+    <div class="row1">
+      <span class="badge">{{分類名}}</span>
+      <span class="origin" data-origin="{{外部/GPT/Grok/寄稿}}">{{外部/GPT/Grok/寄稿}}</span>
+      <span class="status">資料</span>
+      <span class="date">{{YYYY-MM-DD}}</span>
+    </div>
+    <h1>{{資料名}}</h1>
+    <div class="byline">{{一言サマリー：この資料が何で、書庫でどう使うか}}</div>
+  </header>
+
+  <article class="entry">
+    <div class="callout">
+      <b>出所（プロヴナンス）：</b>{{誰が・いつ・何のために作成／入手元URL}}<br>
+      <b>取扱い：</b>{{一次資料 / 参考 / 未検証。検証済みでない主張は鵜呑みにしない旨を明記}}<br>
+      <b>書庫内での用途：</b>{{どの論点の材料か／コラム化の見込み}}
+    </div>
+
+    <section class="materials">
+      <h2>資料ファイル</h2>
+      <ul class="mat-list">
+        <li>
+          <a class="mat-file" href="../files/{{ファイル名.pdf}}" download>DL</a>
+          <div class="mat-body">
+            <div class="mat-name">{{ファイル名.pdf}}</div>
+            <p class="mat-note">{{形式・分量・要点メモ}}</p>
+          </div>
+        </li>
+      </ul>
+      <!-- PDFのときだけプレビュー。PDF以外は下の embed を削除 -->
+      <embed class="mat-embed" src="../files/{{ファイル名.pdf}}" type="application/pdf">
+    </section>
+
+    <h2>石井メモ</h2>
+    <p>{{この資料に対する自分の見立て・疑問・使いどころ。外部の主張と自分の判断を分けて書く}}</p>
+
+    <p style="margin-top:26px"><a class="back" href="index.html" style="color:var(--muted); text-decoration:none">← 分類一覧へ</a></p>
+  </article>
+</div>
+
+<footer class="site">
+  <div class="wrap">© 2026 石井 聡　／　論点アーカイブ（非公開前提の作業書庫）　｜　本ページは外部資料の保管であり、内容の真偽を保証しない。</div>
+</footer>
+
+</body>
+</html>

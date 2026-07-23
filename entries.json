@@ -1,0 +1,46 @@
+{
+  "site": {
+    "name": "論点アーカイブ",
+    "kicker": "SATOSHI ISHII — WORKING ARCHIVE",
+    "tagline": "情報・分析・論点整理を、コラムになる前に置いておく書庫。"
+  },
+  "origins": {
+    "自作":  { "label": "自作",   "note": "石井聡が作成" },
+    "外部":  { "label": "外部",   "note": "外部で作成された資料（出所は各エントリに明記）" },
+    "GPT":   { "label": "GPT",    "note": "GPT系で作成・下書き" },
+    "Grok":  { "label": "Grok",   "note": "Grokリサーチ由来" },
+    "寄稿":  { "label": "寄稿",   "note": "他者からの寄稿・提供" }
+  },
+  "categories": {
+    "kokunai-seiji": {
+      "name": "国内政治",
+      "desc": "政局・政策・与野党・選挙。日本国内の政治力学に関する分析と論点整理。"
+    },
+    "gaiko": {
+      "name": "主要外交",
+      "desc": "日米・日中・対欧亜。二国間・多国間の外交案件に関する整理と評価。"
+    },
+    "anzen-hosho": {
+      "name": "安全保障",
+      "desc": "防衛・中東・エネルギー安保・有事の文法。安全保障情勢のブリーフと分析。"
+    },
+    "hoshu-shiso": {
+      "name": "保守思想",
+      "desc": "保守とは何を守るのか。思想・歴史・国家観をめぐる論考の下ごしらえ。"
+    }
+  },
+  "entries": [
+    {
+      "id": "20260720-hormuz-brief",
+      "title": "ホルムズ危機ブリーフ（2026年7月20日）",
+      "category": "anzen-hosho",
+      "date": "2026-07-20",
+      "origin": "自作",
+      "status": "分析",
+      "tags": ["ホルムズ", "中東", "エネルギー安保", "原油", "有事の文法"],
+      "summary": "米兵3人死亡と9夜連続の対イラン空爆、UKMTOによるオマーン沖タンカー火災の第三者確認。シナリオB（交渉決裂・再開戦）を60%へ引き上げた定期ブリーフ。",
+      "path": "anzen-hosho/20260720-hormuz-brief.html",
+      "attachments": []
+    }
+  ]
+}
