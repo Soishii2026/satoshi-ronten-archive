@@ -59,7 +59,7 @@ GitHub Pages で `https://soishii2026.github.io/satoshi-ronten-archive/` に出�
 3. `entries.json` に `origin`（外部/GPT/Grok/寄稿）で追記（`attachments` は無し）。
 
 **方式B（再配布権が明確なときだけ）：実ファイルを保管**
-- `files/` に置いてよいのは 〈石井 聡 自身／自分が使ったAI（GPT/Grok/Claude）の生成物／許諾が明確なデータ〉のみ。
+- `files/` に置いてよいのは 〈石井 聡 自身／自分が使ったAI（GPT/Grok/Claude）の生成物で**内容監査済み**のもの／許諾が明確なデータ〉のみ。
 - `TEMPLATE-material.html` の「方式B」節（コメントアウト部）を有効化し、`entries.json` に `attachments` を付ける。
 - **置いてはいけない**：有料記事全文／他者著作のPDF・書籍・報告書／私信・寄稿・取材メモ／個人情報・未公開資料。
 
